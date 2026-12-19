@@ -15,9 +15,9 @@ const FLEURS = [
 ];
 
 const USERS = [
-    { login: "admin", motDePasse: "admin123", nomComplet: "Amina Employée", role: "employe" },
-    { login: "lynda", motDePasse: "lynda123", nomComplet: "Lynda Cliente", role: "client" },
-    { login: "karim", motDePasse: "karim123", nomComplet: "Karim Client", role: "client" },
+    { login: "admin", motDePasse: "admin123", nomComplet: "Admin Employé", role: "employe" },
+    { login: "alicia", motDePasse: "alicia123", nomComplet: "Alicia Cliente", role: "client" },
+    { login: "yanis", motDePasse: "yanis123", nomComplet: "Yanis Client", role: "client" },
 ];
 
 const BOUQUETS = [
@@ -47,11 +47,11 @@ const BOUQUETS = [
     },
 ];
 
-const LIKES = [["lynda", "Roses romantiques"], ["lynda", "Jardin coloré"], ["karim", "Roses romantiques"]];
+const LIKES = [["alicia", "Roses romantiques"], ["alicia", "Jardin coloré"], ["yanis", "Roses romantiques"]];
 
 const ACHATS = [
-    { login: "lynda", date: new Date("2026-02-14T10:00:00Z"), lignes: [["Roses romantiques", 1]] },
-    { login: "karim", date: new Date("2026-03-08T15:30:00Z"), lignes: [["Douceur florale", 2], ["Éclat délicat", 1]] },
+    { login: "alicia", date: new Date("2026-02-14T10:00:00Z"), lignes: [["Roses romantiques", 1]] },
+    { login: "yanis", date: new Date("2026-03-08T15:30:00Z"), lignes: [["Douceur florale", 2], ["Éclat délicat", 1]] },
 ];
 
 async function seed() {

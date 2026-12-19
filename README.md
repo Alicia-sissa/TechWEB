@@ -14,7 +14,7 @@ npm install
 npm run dev            # front React sur http://localhost:5173
 ```
 
-Comptes de test : `admin / admin123` (employé), `lynda / lynda123` et `karim / karim123` (clients).
+Comptes de test : `admin / admin123` (employé), `alicia / alicia123` et `yanis / yanis123` (clients).
 
 Secret JWT : variable d’environnement `JWT_SECRET` (une valeur de développement est utilisée sinon).
 
@@ -174,7 +174,7 @@ Le nom de l'utilisateur dans le menu ouvre un sous-menu avec « Logout » (`comp
 
 ### Q1 – Attribut `role` sur `User`, seed, JWT et Redux
 - `models/index.js` : `User.role` de type `ENUM("client", "employe")`, `allowNull: false`, défaut `"client"`.
-- `seed.js` : données de test sans écrasement (`findOrCreate`) avec `admin` (`employe`), `lynda` (`client`) et `karim` (`client`).
+- `seed.js` : données de test sans écrasement (`findOrCreate`) avec `admin` (`employe`), `alicia` (`client`) et `yanis` (`client`).
 - `middlewares/auth.js` (`creerJeton`) : le JWT embarque `{ id, login, nomComplet, role }`.
 - `controllers/userController.js` (`login`) : renvoie `{ token, user: { id, login, nomComplet, role }, role, likes, mesLikes }`, stocké dans l'état global Redux (`client/src/store.js`, slice `auth`).
 
@@ -190,7 +190,7 @@ Le nom de l'utilisateur dans le menu ouvre un sous-menu avec « Logout » (`comp
 - **Pourquoi React ne suffit pas ?** Le code front-end s'exécute chez le client : l'état Redux ou le DOM peuvent être modifiés dans les DevTools, et n'importe qui peut envoyer directement des requêtes HTTP (`POST`/`PUT`/`DELETE`) à l'API avec `curl`, Postman ou `fetch`. La vraie sécurité doit toujours être appliquée côté serveur (`requireRole`).
 - **Comment tester ?** Appeler `POST`, `PUT` ou `DELETE /api/bouquets` directement avec `curl` ou Postman :
   - sans token/cookie → réponse `401` ;
-  - avec un compte `client` (`lynda`) → réponse `403` ;
+  - avec un compte `client` (`alicia`) → réponse `403` ;
   - avec un compte `employe` (`admin`) → réponse `201` / `200`.
 
 ### Q4 – Historique des achats
